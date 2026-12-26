@@ -18,14 +18,22 @@ async function readCartoKey() {
 }
 
 const cartoKey = await readCartoKey();
-if (!cartoKey) {
-  console.warn('QuakeSound: basemap key missing. Copy js/config.example.js to js/config.js.');
-} else {
-  L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`, {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+const darkTiles = cartoKey
+  ? `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`
+  : 'https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png';
+const darkCredit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>';
+const tiles = L.tileLayer(darkTiles, { attribution: darkCredit, maxZoom: 19 });
+let usedFallback = false;
+tiles.on('tileerror', () => {
+  if (usedFallback) return;
+  usedFallback = true;
+  map.removeLayer(tiles);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19
   }).addTo(map);
-}
+});
+tiles.addTo(map);
 
 // Initialize audio on first user interaction
 function handleInitialInteraction() {

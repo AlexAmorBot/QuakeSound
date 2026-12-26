@@ -262,8 +262,7 @@ span.note:nth-child(1) {
   outline-offset: 2px;
 }
 
-body[data-mode="hour"] #mode-switch .mode-option[href="/"],
-body[data-mode="allday"] #mode-switch .mode-option[href="/allday/"] {
+#mode-switch .mode-option[aria-current="page"] {
   background: #4da6ff;
   color: #fff;
 }

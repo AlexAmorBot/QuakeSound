@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reject an inlined CARTO key and confirm v1 tiles are allowed by CSP.
+# Reject an inlined CARTO key and the retired domain.
 set -eu
 cd "$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
 
@@ -18,5 +18,11 @@ if grep -RIn --include='*.js' --include='*.html' --include='*.md' 'CARTO_KEY = "
   exit 1
 fi
 
+if grep -RIn --include='*.html' --include='*.md' --include='*.js' --include='*.css' 'quakesound.com' .; then
+  echo "Retired domain still referenced."
+  exit 1
+fi
+
 grep -q 'tile.openstreetmap.org' .htaccess
+grep -q 'alexamorbot.github.io/QuakeSound' index.html
 echo "ok"

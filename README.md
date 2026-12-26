@@ -6,29 +6,28 @@ Generative soundscape that turns live USGS earthquakes into musical tones.
 - Note length follows depth. Shallower events ring longer.
 - Larger magnitudes get more sustain, a slower fade, and more gain.
 
-Live: [quakesound.com](https://quakesound.com)
+Live: [alexamorbot.github.io/QuakeSound](https://alexamorbot.github.io/QuakeSound/)
 
 ## Views
 
-- [/](https://quakesound.com/) — past hour. Notes fire as events arrive.
-- [/allday/](https://quakesound.com/allday/) — past day, looped.
-- [/about.html](https://quakesound.com/about.html) — short note on the project.
-- [/v1/](https://quakesound.com/v1/) — archived v1. Light OpenStreetMap basemap, single oscillator. Not indexed.
+- [/](https://alexamorbot.github.io/QuakeSound/) — past hour. Notes fire as events arrive.
+- [/allday/](https://alexamorbot.github.io/QuakeSound/allday/) — past day, looped.
+- [/about.html](https://alexamorbot.github.io/QuakeSound/about.html) — short note on the project.
+- [/v1/](https://alexamorbot.github.io/QuakeSound/v1/) — archived v1. Light OpenStreetMap basemap, single oscillator. Not indexed.
 
 ## Run locally
 
-Static site. No build step.
+Static site. No build step. GitHub Pages serves this tree from `main`.
 
 ```bash
-cp js/config.example.js js/config.js
 python3 -m http.server 8080
 ```
 
-Paste a CARTO basemap key into `js/config.js`. Request one at [carto.com/basemaps/apikey](https://carto.com/basemaps/apikey/). The browser sends that key with tile requests, so it is not a server secret — it still does not belong in git.
+The published map uses CARTO Dark Matter without a key. A copy of `js/config.example.js` named `js/config.js` can still add a key for local tile quota. Request one at [carto.com/basemaps/apikey](https://carto.com/basemaps/apikey/). Do not commit that file. If the dark tiles fail, the map falls back to OpenStreetMap.
 
-`scripts/check.sh` confirms the key is not in the tree and that the v1 tile origin is allowed.
+`scripts/check.sh` confirms the key is not in the tree and that the old domain is gone.
 
-v1 does not use the key. It loads `https://tile.openstreetmap.org`. The site CSP in `.htaccess` has to allow that origin, or the v1 basemap is blank while markers still draw.
+v1 does not use the key. It loads `https://tile.openstreetmap.org`. `.htaccess` is only for an Apache host. GitHub Pages ignores it.
 
 ## v2, briefly
 

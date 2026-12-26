@@ -8,13 +8,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="theme-color" content="#1a1a2e">
   <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://quakesound.com/about.html">
+  <link rel="canonical" href="https://alexamorbot.github.io/QuakeSound/about.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="QuakeSound">
   <meta property="og:title" content="About QuakeSound">
   <meta property="og:description" content="How QuakeSound turns live USGS earthquakes into musical tones.">
-  <meta property="og:url" content="https://quakesound.com/about.html">
-  <meta property="og:image" content="https://quakesound.com/images/quakesound-graphic-min.png">
+  <meta property="og:url" content="https://alexamorbot.github.io/QuakeSound/about.html">
+  <meta property="og:image" content="https://alexamorbot.github.io/QuakeSound/images/quakesound-graphic-min.png">
   <meta property="og:image:alt" content="QuakeSound map graphic">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.png" type="image/png"/>
@@ -78,8 +78,8 @@
 </head>
 <body>
   <nav class="about-nav" aria-label="QuakeSound">
-    <a href="/">Map</a>
-    <a href="/allday/">Past day</a>
+    <a href="./">Map</a>
+    <a href="allday/">Past day</a>
     <a href="https://github.com/AlexAmorBot/QuakeSound" rel="noopener noreferrer">Source</a>
   </nav>
   <img src="./images/quakesound-graphic-min.png" alt="QuakeSound visualization" class="about-image" />
@@ -95,11 +95,11 @@
 
   <h2>Modes</h2>
   <ul>
-    <li><a href="/">Last hour</a> — notes fire as events arrive.</li>
-    <li><a href="/allday/">Past day</a> — the day’s quakes play in sequence and loop.</li>
+    <li><a href="./">Last hour</a> — notes fire as events arrive.</li>
+    <li><a href="allday/">Past day</a> — the day’s quakes play in sequence and loop.</li>
   </ul>
 
-  <p>An earlier map and synth remains at <a href="/v1/">/v1/</a>. It is not the current site.</p>
+  <p>An earlier map and synth remains at <a href="v1/">the v1 archive</a>. It is not the current site.</p>
 
   <p class="credit">Inspired by the "Seismofon" exhibit at the <a href="https://www.smm.org/" target="_blank" rel="noopener noreferrer">Science Museum of Minnesota</a>. Source: <a href="https://github.com/AlexAmorBot/QuakeSound" target="_blank" rel="noopener noreferrer">AlexAmorBot/QuakeSound</a>.</p>
   <script type="application/ld+json">
@@ -108,15 +108,15 @@
   "@graph": [
     {
       "@type": "AboutPage",
-      "@id": "https://quakesound.com/about.html#webpage",
-      "url": "https://quakesound.com/about.html",
+      "@id": "https://alexamorbot.github.io/QuakeSound/about.html#webpage",
+      "url": "https://alexamorbot.github.io/QuakeSound/about.html",
       "name": "About QuakeSound",
       "description": "QuakeSound is a generative soundscape web application by Alex Amor that transforms real-time USGS earthquake data into musical tones using the Web Audio API.",
       "inLanguage": "en",
-      "image": "https://quakesound.com/images/quakesound-graphic-min.png",
-      "isPartOf": { "@id": "https://quakesound.com/#website" },
-      "about": { "@id": "https://quakesound.com/#app" },
-      "author": { "@id": "https://quakesound.com/#author" },
+      "image": "https://alexamorbot.github.io/QuakeSound/images/quakesound-graphic-min.png",
+      "isPartOf": { "@id": "https://alexamorbot.github.io/QuakeSound/#website" },
+      "about": { "@id": "https://alexamorbot.github.io/QuakeSound/#app" },
+      "author": { "@id": "https://alexamorbot.github.io/QuakeSound/#author" },
       "mentions": [
         {
           "@type": "GovernmentOrganization",
@@ -139,24 +139,24 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://quakesound.com/#website",
+      "@id": "https://alexamorbot.github.io/QuakeSound/#website",
       "name": "QuakeSound",
-      "url": "https://quakesound.com",
+      "url": "https://alexamorbot.github.io/QuakeSound",
       "inLanguage": "en",
-      "publisher": { "@id": "https://quakesound.com/#author" }
+      "publisher": { "@id": "https://alexamorbot.github.io/QuakeSound/#author" }
     },
     {
       "@type": "Person",
-      "@id": "https://quakesound.com/#author",
+      "@id": "https://alexamorbot.github.io/QuakeSound/#author",
       "name": "Alex Amor",
       "url": "https://github.com/AlexAmorBot/QuakeSound",
       "sameAs": "https://github.com/AlexAmorBot/QuakeSound"
     },
     {
       "@type": "WebApplication",
-      "@id": "https://quakesound.com/#app",
+      "@id": "https://alexamorbot.github.io/QuakeSound/#app",
       "name": "QuakeSound",
-      "url": "https://quakesound.com",
+      "url": "https://alexamorbot.github.io/QuakeSound",
       "applicationCategory": "MultimediaApplication",
       "applicationSubCategory": "DataVisualization",
       "operatingSystem": "Web",
@@ -164,7 +164,7 @@
       "inLanguage": "en",
       "description": "Real-time earthquake sonification. Each seismic event triggers a musical tone — pitch maps to magnitude, note duration maps to focal depth.",
       "featureList": "Real-time earthquake sonification, interactive seismic map, generative ambient soundscape, live USGS data feed, Web Audio API synthesis, tectonic plate boundary overlay",
-      "image": "https://quakesound.com/images/quakesound-graphic-min.png",
+      "image": "https://alexamorbot.github.io/QuakeSound/images/quakesound-graphic-min.png",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -185,7 +185,7 @@
         },
         "license": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
       },
-      "author": { "@id": "https://quakesound.com/#author" },
+      "author": { "@id": "https://alexamorbot.github.io/QuakeSound/#author" },
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "about": [
         {

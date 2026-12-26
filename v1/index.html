@@ -10,7 +10,7 @@
   <script type="speculationrules">
     {
       "prerender": [
-        { "source": "list", "urls": ["/v1/allday/", "/v1/"] }
+        { "source": "list", "urls": ["allday/", "./"] }
       ]
     }
   </script>
@@ -28,7 +28,7 @@
 </head>
 <body data-mode="hour">
   <div id="logo-overlay">
-    <a href="/v1/" aria-label="QuakeSound v1 home">
+    <a href="./" aria-label="QuakeSound v1 home">
       <img src="./images/quakesound-logo.jpg" alt="QuakeSound Logo" />
     </a>
   </div>
@@ -38,8 +38,8 @@
     <ul class="key-items">
       <li><strong>Pitch</strong> = Magnitude <span class="note">(higher note, bigger quake)</span></li>
       <li><strong>Note length</strong> = Depth <span class="note">(longer note, shallower quake)</span></li>
-      <li><strong>USGS Earthquake Feed</strong>: <span class="feed-source nav-toggle"><a href="/v1/" class="usgs-link" aria-label="Last Hour Earthquakes">Last Hour</a><a href="/v1/allday/" class="usgs-link" aria-label="Past Day Earthquakes">Past Day</a></span></li>
-      <li><a href="/" class="archive-home">Current version</a></li>
+      <li><strong>USGS Earthquake Feed</strong>: <span class="feed-source nav-toggle"><a href="./" class="usgs-link" aria-current="page" aria-label="Last Hour Earthquakes">Last Hour</a><a href="allday/" class="usgs-link" aria-label="Past Day Earthquakes">Past Day</a></span></li>
+      <li><a href="../" class="archive-home">Current version</a></li>
     </ul>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
