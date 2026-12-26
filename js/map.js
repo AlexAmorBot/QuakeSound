@@ -19,16 +19,26 @@ async function readCartoKey() {
 
 const cartoKey = await readCartoKey();
 const cartoCredit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
-const tiles = cartoKey
-  ? L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`, {
-      attribution: cartoCredit,
-      maxZoom: 19
-    })
-  : L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-      maxZoom: 16
-    });
-tiles.addTo(map);
+const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+  maxZoom: 16
+});
+if (!cartoKey) {
+  esri.addTo(map);
+} else {
+  const carto = L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`, {
+    attribution: cartoCredit,
+    maxZoom: 19
+  });
+  let usedFallback = false;
+  carto.on('tileerror', () => {
+    if (usedFallback) return;
+    usedFallback = true;
+    map.removeLayer(carto);
+    esri.addTo(map);
+  });
+  carto.addTo(map);
+}
 
 // Initialize audio on first user interaction
 function handleInitialInteraction() {

@@ -1,6 +1,5 @@
-# Local basemap key. Copy js/config.example.js to js/config.js.
-js/config.js
-
+# Published basemap key. It is a browser key, restricted in the CARTO dashboard.
+# Do not put other secrets in this file.
 # Dev server logs
 server.log
 

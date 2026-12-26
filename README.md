@@ -23,11 +23,9 @@ Static site. No build step. GitHub Pages serves this tree from `main`.
 python3 -m http.server 8080
 ```
 
-The published map uses Esri World Dark Gray when no key is present. CARTO’s no-key response is an error tile that says “API KEY REQUIRED,” and Leaflet treats that as a successful image.
+The live map requests CARTO Dark Matter when `js/config.js` is present. That key is currently allowed only for the retired domain. Until the CARTO dashboard also allows `alexamorbot.github.io`, refused tiles fall back to Esri World Dark Gray so the map still draws. Do not paste the key in chat.
 
-For CARTO Dark Matter, copy `js/config.example.js` to `js/config.js` and set `CARTO_KEY`. Request a key at [carto.com/basemaps/apikey](https://carto.com/basemaps/apikey/). Do not paste the key in chat. A local `js/config.js` is gitignored, so it never deploys. For the live Pages site, remove the `js/config.js` line from `.gitignore` and commit that file. The key is then public in tile URLs.
-
-`scripts/check.sh` confirms the key is not in the tree and that the old domain is gone.
+`scripts/check.sh` rejects a key outside `js/config.js` and rejects the old domain.
 
 v1 does not use the key. It loads `https://tile.openstreetmap.org`. `.htaccess` is only for an Apache host. GitHub Pages ignores it.
 
