@@ -18,21 +18,16 @@ async function readCartoKey() {
 }
 
 const cartoKey = await readCartoKey();
-const darkTiles = cartoKey
-  ? `https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`
-  : 'https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png';
-const darkCredit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>';
-const tiles = L.tileLayer(darkTiles, { attribution: darkCredit, maxZoom: 19 });
-let usedFallback = false;
-tiles.on('tileerror', () => {
-  if (usedFallback) return;
-  usedFallback = true;
-  map.removeLayer(tiles);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19
-  }).addTo(map);
-});
+const cartoCredit = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const tiles = cartoKey
+  ? L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}.png?key=${encodeURIComponent(cartoKey)}`, {
+      attribution: cartoCredit,
+      maxZoom: 19
+    })
+  : L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+      maxZoom: 16
+    });
 tiles.addTo(map);
 
 // Initialize audio on first user interaction
